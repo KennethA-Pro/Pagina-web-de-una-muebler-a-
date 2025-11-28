@@ -1,0 +1,240 @@
+@charset "UTF-8";
+
+/* ==== ESTILOS BASE ==== */
+:root {
+  --fondo: linear-gradient(135deg, #000 0%, #0b0b0b 50%, #111 100%);
+  --panel: #101010;
+  --borde: #1f1f1f;
+  --texto: #e9e9e9;
+  --acento: #00e676;              /* Verde neón principal */
+  --acento-hover: #66ffa6;        /* Verde claro hover */
+  --error: #ff5252;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+
+/* ==== TÍTULO ==== */
+h1 {
+  text-align: center;
+  color: var(--acento);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(0, 230, 118, 0.4);
+  letter-spacing: 1px;
+  font-size: 2rem;
+}
+
+/* ==== FORMULARIO ==== */
+form {
+  width: 90%;
+  max-width: 750px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 2.2rem;
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==== TABLA ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--texto);
+}
+
+th {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--acento);
+  padding: 1rem;
+  border-bottom: 1px solid var(--borde);
+  background: rgba(0, 230, 118, 0.05);
+  border-radius: 12px 12px 0 0;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 0.9rem 0.7rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+}
+
+/* ==== CAMPOS ==== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="month"],
+input[type="color"],
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: #0d0d0d;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  color: var(--texto);
+  transition: all 0.25s ease;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 6px var(--acento);
+}
+
+/* ==== COLOR Y RADIO ==== */
+input[type="color"] {
+  border: none;
+  width: 55px;
+  height: 35px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+input[type="color"]:hover {
+  transform: scale(1.1);
+}
+
+input[type="radio"] {
+  accent-color: var(--acento);
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* ==== ARCHIVO ==== */
+input[type="file"] {
+  background: none;
+  color: var(--texto);
+  font-size: 0.9rem;
+}
+
+/* ==== BOTONES ==== */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  padding: 0.55rem 1.5rem;
+}
+
+.btn-primary {
+  background: var(--acento);
+  border: none;
+  color: #000;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
+}
+.btn-primary:hover {
+  background: var(--acento-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(102, 255, 166, 0.5);
+}
+
+.btn-secondary {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  color: var(--texto);
+}
+.btn-secondary:hover {
+  background: #2a2a2a;
+  transform: translateY(-2px);
+}
+
+/* ==== CAMPOS OBLIGATORIOS ==== */
+.req {
+  color: var(--error);
+  font-weight: bold;
+  margin-left: 0.3rem;
+}
+
+/* ==== EFECTO DE HOVER EN FILAS ==== */
+tbody tr:hover {
+  background: rgba(0, 230, 118, 0.05);
+  transition: background 0.3s ease;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 700px) {
+  form {
+    padding: 1.5rem;
+  }
+
+  th {
+    font-size: 1.1rem;
+  }
+
+  td {
+    display: block;
+    width: 100%;
+    border-bottom: none;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    margin-top: 0.8rem;
+  }
+
+  td input,
+  td select {
+    width: 100%;
+  }
+}
+
+/* ==== TÍTULO MEJORADO ==== */
+.titulo-registro {
+  text-align: center;
+  color: var(--acento);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+  position: relative;
+  display: inline-block;
+}
+
+.titulo-registro::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--acento), transparent);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  animation: resplandor 2.5s infinite ease-in-out;
+}
+
+@keyframes resplandor {
+  0%, 100% { opacity: 0.4; width: 40%; }
+  50% { opacity: 1; width: 70%; }
+}
+

@@ -1,0 +1,181 @@
+@charset "UTF-8";
+
+/* ==== COLORES Y BASE ==== */
+:root {
+  --white: #fff;
+  --dark: #111;
+  --border: #222;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #000 0%, #111 50%, #1b1b1b 100%);
+  color: var(--white);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial;
+  min-height: 100vh;
+}
+
+/* ==== CABECERA ==== */
+.hero {
+  position: relative;
+  min-height: 55vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("../imagenes/img1.jpg") center/cover no-repeat;
+  filter: brightness(0.6);
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.brand {
+  font-size: 3rem;
+  color: var(--white);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+.tagline {
+  font-size: 1.2rem;
+  color: #e8e8e8;
+}
+
+/* ==== MENÚ ==== */
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cat-btn {
+  color: var(--white);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.cat-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ==== GALERÍA ==== */
+.gallery {
+  padding: 2rem clamp(1rem, 6vw, 3rem);
+  display: grid;
+  gap: 2rem;
+}
+.block h2 {
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+/* ==== TARJETAS ==== */
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  background: #0f0f0f;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Imagen de fondo */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  opacity: 0.95;
+  transition: transform 0.3s ease;
+}
+.card:hover::before {
+  transform: scale(1.05);
+}
+
+/* Quitamos el texto “coloca aquí tu imagen” */
+.card::after {
+  content: none !important;
+}
+
+/* Información (nombre y precio) */
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  z-index: 2;
+  transition: background 0.3s ease;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card:hover .card-info {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.card-price {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* ==== FOOTER ==== */
+.footer {
+  padding: 1.25rem;
+  text-align: center;
+  color: #bdbdbd;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+.footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}

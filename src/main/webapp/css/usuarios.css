@@ -1,0 +1,109 @@
+@charset "UTF-8";
+
+/* ======== BASE ======== */
+body.menu-body {
+  background-color: #f4f6f8;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======== CONTENEDOR ======== */
+.container {
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 2.5rem;
+  margin-top: 3rem;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* ======== ENCABEZADO ======== */
+.titulo-panel {
+  color: #0b7e3f;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  text-align: left;
+}
+
+.bienvenida {
+  color: #495057;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+/* ======== MENÚ ======== */
+.menu-nav {
+  background-color: #f1f3f4;
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-weight: 500;
+  margin: 1.5rem 0 2rem 0;
+  overflow-x: auto;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.menu-nav a {
+  text-decoration: none;
+  color: #2e2e2e;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  font-size: 0.95rem;
+}
+
+.menu-nav a:hover {
+  background-color: #0b7e3f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(11, 126, 63, 0.3);
+}
+
+/* ======== CONTENIDO ======== */
+.contenido {
+  background-color: #fafafa;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1.8rem;
+  color: #343a40;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ======== TARJETAS ======== */
+.card {
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ======== PIE DE PÁGINA ======== */
+footer {
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .titulo-panel {
+    font-size: 1.6rem;
+  }
+
+  .menu-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
